@@ -1,4 +1,4 @@
-# StackOver-Resource-Service
+# StackoverKata - Resource-Service
 
 # Документация KataStackOverflow
 
