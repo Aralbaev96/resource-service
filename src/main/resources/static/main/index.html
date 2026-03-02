@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Main</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+<nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top">
+    <div class="container-fluid">
+        <a class="navbar-brand fw-bold" href="/main">StackOverflow</a>
+
+        <form class="d-flex flex-grow-1 mx-3" role="search">
+            <input class="form-control" type="search" placeholder="Search…" aria-label="Search">
+        </form>
+
+        <div class="d-flex gap-2">
+            <button class="btn btn-outline-secondary btn-sm" type="button" disabled>Log in</button>
+            <button class="btn btn-warning btn-sm" type="button" disabled>Sign up</button>
+        </div>
+    </div>
+</nav>
+
+<div class="container-fluid">
+    <div class="row">
+
+        <aside class="col-12 col-md-2 col-lg-2 bg-white border-end min-vh-100 py-3">
+            <div class="small text-muted px-2 mb-2">PUBLIC</div>
+            <ul class="nav nav-pills flex-column gap-1">
+                <li class="nav-item"><a class="nav-link active" href="/main">Questions</a></li>
+                <li class="nav-item"><a class="nav-link" href="#" aria-disabled="true">Tags</a></li>
+                <li class="nav-item"><a class="nav-link" href="#" aria-disabled="true">Users</a></li>
+                <li class="nav-item"><a class="nav-link" href="#" aria-disabled="true">Companies</a></li>
+            </ul>
+        </aside>
+
+        <main class="col-12 col-md-7 col-lg-7 py-4">
+            <div class="d-flex align-items-start justify-content-between mb-3">
+                <div>
+                    <h1 class="h4 mb-1">How to render /main page with Bootstrap?</h1>
+                    <div class="text-muted small">
+                        Asked <span>today</span> · Modified <span>today</span> · Viewed <span>0 times</span>
+                    </div>
+                </div>
+                <button class="btn btn-primary btn-sm" type="button" disabled>Ask Question</button>
+            </div>
+
+            <div class="row g-3">
+                <!-- votes -->
+                <div class="col-12 col-sm-1 text-center">
+                    <div class="bg-white border rounded py-2">
+                        <div class="fw-bold">0</div>
+                        <div class="small text-muted">votes</div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-11">
+                    <div class="bg-white border rounded p-3">
+                        <p class="mb-2">
+                            This is a demo layout similar to StackOverflow main view.
+                            No JS logic here — only HTML + Bootstrap.
+                        </p>
+
+                        <pre class="bg-light border rounded p-2 mb-3"><code>// code example
+@GetMapping("/main")
+public String main() {
+  return "main";
+}</code></pre>
+
+                        <div class="d-flex gap-2 small">
+                            <a href="#" class="text-decoration-none">share</a>
+                            <a href="#" class="text-decoration-none">edit</a>
+                            <a href="#" class="text-decoration-none text-muted">follow</a>
+                        </div>
+
+                        <hr>
+
+                        <h2 class="h6">Answer</h2>
+                        <div class="d-flex">
+                            <div class="me-3 text-center">
+                                <div class="fw-bold">0</div>
+                                <div class="small text-muted">votes</div>
+                            </div>
+                            <div>
+                                <p class="mb-2">Use Bootstrap grid: left sidebar + content + right sidebar. Serve this at <code>/main</code>.</p>
+                                <div class="small text-muted">answered today</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <aside class="col-12 col-md-3 col-lg-3 py-4">
+            <div class="bg-white border rounded p-3 mb-3">
+                <div class="fw-semibold mb-2">The Overflow Blog</div>
+                <ul class="mb-0 small">
+                    <li>Placeholder item</li>
+                    <li>Placeholder item</li>
+                    <li>Placeholder item</li>
+                </ul>
+            </div>
+
+            <div class="bg-white border rounded p-3">
+                <div class="fw-semibold mb-2">Related</div>
+                <ul class="mb-0 small">
+                    <li><a href="#" class="text-decoration-none">How to map /main</a></li>
+                    <li><a href="#" class="text-decoration-none">Bootstrap layout</a></li>
+                    <li><a href="#" class="text-decoration-none">Static vs Thymeleaf</a></li>
+                </ul>
+            </div>
+        </aside>
+    </div>
+</div>
+
+<footer class="border-top bg-white mt-4">
+    <div class="container py-3 small text-muted">
+        Footer placeholder (generated by JS later)
+    </div>
+</footer>
+
+<script src="/js/layout.js"></script>
+</body>
+</html>
