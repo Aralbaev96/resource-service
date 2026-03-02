@@ -6,7 +6,7 @@ spring:
     name: stackover-resource-service
 
   datasource:
-    url: jdbc:postgresql://localhost:5432/stackover_resource_service?characterEncoding=UTF-8&useUnicode=true&useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    url: jdbc:postgresql://localhost:5434/stackover_resource_service?characterEncoding=UTF-8&useUnicode=true&useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
     username: postgres
     password: root
     driver-class-name: org.postgresql.Driver
