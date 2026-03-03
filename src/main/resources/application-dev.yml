@@ -1,8 +1,21 @@
 spring:
   datasource:
-    url: jdbc:postgresql://localhost:5432/stackover_resource_service?characterEncoding=UTF-8&useUnicode=true&useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
-    username: postgres
-    password: root
+    config: &dev-config
+      protocol: ${DEV_DB_PROTOCOL}}
+      db: ${DEV_DB}}
+      host: ${DEV_DB_HOST}
+      port: ${DEV_DB_PORT}
+      name: ${DEV_DB_NAME}
+      user: ${DEV_DB_USER}
+      pass: ${DEV_DB_PASS}
+      ssl: ${DEV_DB_SSL}
+      encoding: ${DEV_DB_ENCODING}
+      timezone: ${DEV_DB_TIMEZONE}
+
+    url: ${dev-config.protocol}:${dev-config.db}://${dev-config.host}:${dev-config.port}/${dev-config.name}?characterEncoding=${dev-config.encoding}&useUnicode=true&useSSL=${dev-config.ssl}&serverTimezone=${dev-config.timezone}&allowPublicKeyRetrieval=true
+    username: ${dev-config.user}
+    password: ${dev-config.pass}
+    driver-class-name: org.postgresql.Driver
 
 eureka:
   client:

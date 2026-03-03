@@ -1,0 +1,18 @@
+spring:
+  datasource:
+    config: &local-config
+      protocol: ${LOCAL_DB_PROTOCOL}}
+      db: ${LOCAL_DB}}
+      host: ${LOCAL_DB_HOST}
+      port: ${LOCAL_DB_PORT}
+      name: ${LOCAL_DB_NAME}
+      user: ${LOCAL_DB_USER}
+      pass: ${LOCAL_DB_PASS}
+      ssl: ${LOCAL_DB_SSL}
+      encoding: ${LOCAL_DB_ENCODING}
+      timezone: ${LOCAL_DB_TIMEZONE}
+
+    url: ${local-config.protocol}:${local-config.db}://${local-config.host}:${local-config.port}/${local-config.name}?characterEncoding=${local-config.encoding}&useUnicode=true&useSSL=${local-config.ssl}&serverTimezone=${local-config.timezone}&allowPublicKeyRetrieval=true
+    username: ${local-config.user}
+    password: ${local-config.pass}
+    driver-class-name: org.postgresql.Driver
